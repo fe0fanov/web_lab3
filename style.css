@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #faf8ef;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+#app-root {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #776e65;
+}
+
+.score-box {
+  background: #bbada0;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  text-align: center;
+  min-width: 90px;
+}
+
+.score-label {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.score-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-wrapper {
+  position: relative;
+}
+
+.grid {
+  background: #bbada0;
+  border-radius: 6px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 8px;
+  position: relative;
+}
+
+.cell {
+  width: 100%;
+  padding-top: 100%;
+  position: relative;
+  border-radius: 4px;
+  background: #cdc1b4;
+  color: #776e65;
+  font-weight: bold;
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+
+.cell span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cell-2 {
+  background: #eee4da;
+}
+
+.cell-4 {
+  background: #ede0c8;
+}
+
+.cell-8 {
+  background: #f2b179;
+  color: #f9f6f2;
+}
+
+.cell-16 {
+  background: #f59563;
+  color: #f9f6f2;
+}
+
+.cell-32 {
+  background: #f67c5f;
+  color: #f9f6f2;
+}
+
+.cell-64 {
+  background: #f65e3b;
+  color: #f9f6f2;
+}
+
+.cell-128 {
+  background: #edcf72;
+  color: #f9f6f2;
+}
+
+.cell-256 {
+  background: #edcc61;
+  color: #f9f6f2;
+}
+
+.cell-512 {
+  background: #edc850;
+  color: #f9f6f2;
+}
+
+.cell-1024 {
+  background: #edc53f;
+  color: #f9f6f2;
+}
+
+.cell-2048 {
+  background: #edc22e;
+  color: #f9f6f2;
+}
+
+.cell-merged {
+  transform: scale(1.08);
+}
+
+.controls-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+  background: #8f7a66;
+  color: #f9f6f2;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background: #9f8a76;
+}
+
+.button:disabled {
+  background: #ccc0b3;
+  cursor: default;
+}
+
+.game-over-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(238, 228, 218, 0.92);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  text-align: center;
+  gap: 8px;
+}
+
+.game-over-overlay h2 {
+  margin: 0 0 4px;
+  color: #776e65;
+}
+
+.game-over-overlay p {
+  margin: 0 0 8px;
+}
+
+.game-over-overlay input[type="text"] {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #bbaea0;
+  width: 100%;
+  max-width: 240px;
+}
+
+.game-over-overlay .overlay-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.leaderboard {
+  background: #f5f2eb;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.leaderboard h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #776e65;
+}
+
+.leaderboard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.leaderboard th,
+.leaderboard td {
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.leaderboard th {
+  border-bottom: 1px solid #ccc0b3;
+  font-weight: 600;
+}
+
+.leaderboard tr:nth-child(even) {
+  background: #eee4da;
+}
+
+.mobile-controls {
+  display: none;
+  margin-top: 10px;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mobile-controls button {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  border: none;
+  background: #8f7a66;
+  color: #f9f6f2;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  header h1 {
+    font-size: 26px;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+}
